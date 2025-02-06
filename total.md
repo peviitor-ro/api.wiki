@@ -62,5 +62,6 @@
 
 #### **Known Limitations & Edge Cases**  
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.  
-- **Empty Dataset**: If no jobs exist, `jobs` will be `"0"`, and `companies` will be `"0"`.  
+- **Empty Dataset**: If no jobs exist, `jobs` will be `"0"`, and `companies` will be `"0"`. 
+- **Non-negative counts**: `jobs` and `companies` will always have positive values. 
 - **Performance Issues**: Large datasets may cause response delays due to SOLR faceting.  
