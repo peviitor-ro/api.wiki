@@ -25,6 +25,7 @@
 - **`403 Forbidden`** – Access denied due to insufficient permissions.
 - **`404 Not Found`** – The requested endpoint or resource does not exist.
 - **`500 Internal Server Error`** – An unexpected error occurred on the server.
+- **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
 
   ```json
