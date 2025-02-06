@@ -21,11 +21,11 @@
 #### **Expected Data Format**  
 ```json
 {
-  "total": <number>,
+  "total": "<number>",
   "companies": [
     {
       "name": "<company_name>",
-      "jobs": <number> (optional)
+      "jobs": "<number>" (optional)
     }
   ]
 }
@@ -49,7 +49,7 @@
   ```json
   {
     "error": "<message>",
-    "code": <number>
+    "code": "<number>"
   }
   ```  
 
