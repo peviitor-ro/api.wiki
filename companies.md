@@ -15,7 +15,7 @@
 - **Method:** `GET`  
 - **Endpoint name:** `/companies`  
 - **Request Parameters:**  
-  - `count` (optional) – If set to `true`, returns the job count for each company.  
+  - `count` (optional) – Must be either `true` or `false`
 - **Response Format:** JSON  
 
 #### **Expected Data Format**  
