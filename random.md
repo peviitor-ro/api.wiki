@@ -1,92 +1,137 @@
-[/total/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/total/)
+[/random/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/random/)
 
 
 
-[/total/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/General/get_total_)
+[/random/ endpoint in SWAGGER-UI](http://localhost:8080/swagger-ui/#/General/get_random_)
 
 
 `curl -X 'GET' \
-  'http://peviitorqa.go.ro/api/v0/total/' \
+  'http://peviitorqa.go.ro/api/v0/random/' \
   -H 'accept: application/json'`
 
 ***
 ***
 
 
-
 # Technical Documentation
 
-#### **Request and Response Structure**  
-- **Method:** `GET`  
-- **Endpoint name:** `/total`  
-- **Request Parameters:** None  
-- **Response Format:** application/json; charset=utf-8  
+#### **Request and Response Structure**
+
+- **Method:** `GET`
+- **Endpoint name:** `/random`
+- **Request Parameters:** None
+- **Response Format:** application/json; charset=utf-8    
 
 #### **Expected Data Format**  
 ```json
 {
-  "total": {
-    "jobs": "<number>",
-    "companies": "<number>"
+  "response": {
+    "numFound": "<number>",
+    "start": "<number>",
+    "numFoundExact": true,
+    "docs": [
+      {
+        "job_link": [
+          "<string>"
+        ],
+        "job_title": [
+          "<string>"
+        ],
+        "company": [
+          "<string>"
+        ],
+        "company_str": "<string>",
+        "hiringOrganization.name": [
+          "<string>"
+        ],
+        "country": [
+          "<string>"
+        ],
+        "city": [
+          "<string>"
+        ],
+        "remote": [
+          "<string>"
+        ],
+        "id": "<UUID>"
+      }
+    ]
   }
 }
 ```
-- `"jobs"`: Total number of jobs available.  
-- `"companies"`: Number of companies that have at least one job listing.  
+
+- `numFound`: Total number of job postings available in the SOLR index.
+- `start`: The offset for the randomly selected job.
+- `numFoundExact`: Boolean flag indicating if the count is exact.
+- `docs`: Contains job details.
+- `job_link`: URL to apply for the job.
+- `job_title`: The title of the job.
+- `company`: The company offering the job.
+- `company_str`: The string representation of the company name.
+- `hiringOrganization.name`: Alternative field for the company name.
+- `country`: Its value is always `România`.
+- `city`: The city where the job is located.
+- `remote`: Specifies if the job is `remote`, `hybrid`, or `on-site`.
+- `id`: Unique identifier for the job posting.
+
 
 #### **List of Status Codes and Error Messages**  
-- **`200 OK`** – Request successful, returns total job and company count.
-- **`400 Bad Request`** – Invalid request parameters or missing required fields. 
+- **`200 OK`** – Request successful, returns list of companies and job counts if applicable.  
+- **`400 Bad Request`** – Invalid request parameters or missing required fields.   
 - **`401 Unauthorized`** – Authentication is required or invalid credentials.  
-- **`403 Forbidden`** – Access denied due to insufficient permissions.
-- **`404 Not Found`** – The requested endpoint or resource does not exist.
-- **`500 Internal Server Error`** – An unexpected error occurred on the server.
-- **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.
-- **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
-- **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory
+- **`403 Forbidden`** – Access denied due to insufficient permissions.  
+- **`404 Not Found`** – The requested endpoint or resource does not exist.  
+- **`405 Method Not Allowed`** – Only `GET` requests are supported.  
+- **`500 Internal Server Error`** – An unexpected error occurred on the server.  
+- **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
+- **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory.    
 
   ```json
   {
     "error": "<message>",
-    "code": "<number>"
+    "code": <number>
   }
-  ```  
+  ```
 
 #### **Specific Conditions or Filters Applied**  
-- Fetches job data from the **SOLR search index** (`jobs` core).  
-- Uses **facet fields** to count unique companies that have job postings.  
-- Jobs are counted based on the `numFound` field in SOLR’s response.  
-- Companies with **at least one job posting** are included in the count.  
 
+- Fetches job data from the **SOLR search index** (`jobs` core).  
+- If there are no jobs available, returns `{"message": "There are no jobs to display"}`.  
+- Selects a **random job** from the available dataset using SOLR’s `start` parameter.  
 
 #### **Database Schema Used**  
-- The API retrieves job and company data from a **SOLR search index** (`jobs` core).  
-- Uses **facet counting** on `company_str` to determine how many unique companies have job listings.  
+
+- Queries **SOLR search index** (`jobs` core) for job data.  
+- Uses **numFound** from the initial query to determine the total number of jobs.  
+- Selects a random job using the **start** parameter in a follow-up request.  
 
 #### **Business Logic Applied**  
-- Queries all job listings using `q=*:*`.  
-- Uses **faceting** (`facet.field=company_str`) to count the number of unique companies.  
-- Only companies with at least **one job posting** are included in the count.  
+
+- Queries all job listings using `q=*:*` and `rows=0` to count total jobs.  
+- If no jobs are found, returns a `"There are no jobs to display"` message.  
+- Randomly selects a job using `start=<random_number>`.  
+- If SOLR is unavailable, a `503 Service Unavailable` error is returned.  
 
 #### **Security Measures**  
+
 - **CORS policy:** Open to all (`Access-Control-Allow-Origin: *`).  
 - **Authentication & Authorization:** Not implemented in current version.  
 - **Rate Limits:** Not specified but should be considered for production.  
 
 #### **Dependencies**  
-- **SOLR Search Server** – Required to fetch job and company data.  
+
+- **SOLR Search Server** – Required to fetch job data.  
 - **PHP `file_get_contents` function** – Fetches SOLR API response.  
 
 #### **Known Limitations & Edge Cases**  
+
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.  
-- **Empty Dataset**: If no jobs exist, it must display `"Momentan nu este niciun job disponibil!"`. 
-- **Non-negative counts**: `jobs` and `companies` will always be a non-negative integer. 
-- **Performance Issues**: Large datasets may cause response delays due to SOLR faceting.  
-- **TBD**: Max number of documents in PROD giving the infrastructure Raspberry Pi 5.
-- **To do**: secure SOLR with security.json
-- **To do**: protect SOLR by IP whitelist
-
-
+- **Empty Dataset**: If no jobs exist, API returns `"There are no jobs to display"`.  
+- **Performance Issues**: Large datasets may cause response delays due to SOLR queries.  
+- **Random Job Selection**: Some jobs may be retrieved more frequently due to SOLR’s underlying data distribution.  
+- **To do**: Secure SOLR with `security.json`.  
+- **To do**: Protect SOLR by IP whitelist.  
 
 
 ***
