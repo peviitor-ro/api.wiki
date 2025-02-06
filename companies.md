@@ -67,7 +67,8 @@
 - Queries all job listings using `q=*:*`.  
 - Uses **faceting** (`facet.field=company_str`) to count the number of unique companies.  
 - Only companies with at least **one job posting** are included in the count.  
-- If `count=true` is provided, the number of jobs per company is also returned.  
+- If `count=true` is provided, the number of jobs per company is also returned.
+- If `count` has an invalid value, a `400 Bad Request error` is returned.
 
 #### **Security Measures**  
 - **CORS policy:** Open to all (`Access-Control-Allow-Origin: *`).  
