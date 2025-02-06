@@ -1,3 +1,5 @@
+# /total/
+
 #### **Database Schema Used**  
 - The API retrieves job and company data from a **SOLR search index** (`jobs` core).  
 - Uses **facet counting** on `company_str` to determine how many unique companies have job listings.  
