@@ -18,11 +18,14 @@
 
 #### **List of Status Codes and Error Messages**  
 - **`200 OK`** – Request successful, returns total job and company count.  
-- **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
+400 Bad Request 
   ```json
   {
-    "error": "SOLR server in DEV is down",
-    "code": 503
+    "error": "message,
+    "code": number
   }
   ```  
 
