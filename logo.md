@@ -17,7 +17,7 @@
 #### **Request and Response Structure**  
 
 - **Method:** `GET`  
-- **Endpoint name:** `/logos`  
+- **Endpoint name:** `/logo`  
 - **Request Parameters:** None  
 - **Response Format:** `application/json; charset=utf-8`    
 
