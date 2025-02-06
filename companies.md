@@ -81,9 +81,9 @@
 
 #### **Known Limitations & Edge Cases**  
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.  
+- **Non-negative counts**: `total` will always be a non-negative integer. 
 - **Empty Dataset**: If no jobs exist, `total` will be `0`, and `companies` will be an empty list.  
 - **Non-empty string**: `name` of a company is a non-empty string. 
-- **Non-negative counts**: `total` will always be a non-negative integer. 
 - **Performance Issues**: Large datasets may cause response delays due to SOLR faceting.  
 - **SOLR Facet Limit**: Only **1,000,000** companies can be returned due to `facet.limit`.  
 - **To do**: Secure SOLR with `security.json`.  
