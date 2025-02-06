@@ -20,7 +20,7 @@
 - **Method:** `GET`  
 - **Endpoint name:** `/total`  
 - **Request Parameters:** None  
-- **Response Format:** JSON  
+- **Response Format:** application/json; charset=utf-8  
 
 #### **Expected Data Format**  
 ```json
