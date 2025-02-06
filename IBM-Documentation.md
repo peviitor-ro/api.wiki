@@ -1,7 +1,7 @@
 # /total/
 #### **Request and Response Structure**  
 - **Method:** `GET`  
-- **Endpoint:** `/total`  
+- **Endpoint name:** `/total`  
 - **Request Parameters:** None  
 - **Response Format:** JSON  
 
