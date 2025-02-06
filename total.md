@@ -27,6 +27,7 @@
 - **`500 Internal Server Error`** – An unexpected error occurred on the server.
 - **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
+- **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory
 
   ```json
   {
