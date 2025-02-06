@@ -27,7 +27,7 @@
 
   ```json
   {
-    "error": "message,
+    "error": message,
     "code": number
   }
   ```  
