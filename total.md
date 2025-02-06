@@ -1,4 +1,6 @@
 [/total/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/total/)
+[/total/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/General/get_total_)
+
 
 #### **Request and Response Structure**  
 - **Method:** `GET`  
