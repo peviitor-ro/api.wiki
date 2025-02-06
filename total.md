@@ -74,3 +74,4 @@
 - **Non-negative counts**: `jobs` and `companies` will always have positive values. 
 - **Performance Issues**: Large datasets may cause response delays due to SOLR faceting.  
 - **TBD**: Max number of documents in PROD giving the infrastructure Raspberry Pi 5.
+- **To do**: secure SOLR with security.json
