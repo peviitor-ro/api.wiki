@@ -74,7 +74,7 @@
 
 #### **Known Limitations & Edge Cases**  
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.  
-- **Empty Dataset**: If no jobs exist, `jobs` will be `"0"`, and `companies` will be `"0"`. 
+- **Empty Dataset**: If no jobs exist, it will show "Momentan nu este niciun job disponibil!". 
 - **Non-negative counts**: `jobs` and `companies` will always be a non-negative integer. 
 - **Performance Issues**: Large datasets may cause response delays due to SOLR faceting.  
 - **TBD**: Max number of documents in PROD giving the infrastructure Raspberry Pi 5.
