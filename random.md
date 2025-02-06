@@ -128,6 +128,8 @@
 
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.  
 - **Empty Dataset**: If no jobs exist, API returns `"There are no jobs to display"`.  
+- **Non-negative counts**: `numFound` and `start` will always be a non-negative integer. 
+- **Non-empty string**: All fields must be non-empty. 
 - **Performance Issues**: Large datasets may cause response delays due to SOLR queries.  
 - **Random Job Selection**: Some jobs may be retrieved more frequently due to SOLR’s underlying data distribution.  
 - **To do**: Secure SOLR with `security.json`.  
