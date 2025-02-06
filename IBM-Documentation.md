@@ -8,8 +8,8 @@
 ```json
 {
   "total": {
-    "jobs": "10000",
-    "companies": "500"
+    "jobs": "<number>",
+    "companies": "<number>"
   }
 }
 ```
@@ -27,8 +27,8 @@
 
   ```json
   {
-    "error": message,
-    "code": number
+    "error": "<message>",
+    "code": "<number>"
   }
   ```  
 
