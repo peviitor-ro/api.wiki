@@ -17,11 +17,14 @@
 - `"companies"`: Number of companies that have at least one job listing.  
 
 #### **List of Status Codes and Error Messages**  
-- **`200 OK`** – Request successful, returns total job and company count.  
+- **`200 OK`** – Request successful, returns total job and company count.
+- **`400 Bad Request`** – Invalid request parameters or missing required fields. 
+- **`401 Unauthorized`** – Authentication is required or invalid credentials.  
+- **`403 Forbidden`** – Access denied due to insufficient permissions.
+- **`404 Not Found`** – The requested endpoint or resource does not exist.
+- **`500 Internal Server Error`** – An unexpected error occurred on the server.
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
-- **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
-- **`503 Service Unavailable`** – The SOLR server is down or unreachable. 
-400 Bad Request 
+
   ```json
   {
     "error": "message,
