@@ -2,7 +2,7 @@
 
 
 
-[/random/ endpoint in SWAGGER-UI](http://localhost:8080/swagger-ui/#/General/get_random_)
+[/random/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/General/get_random_)
 
 
 `curl -X 'GET' \
