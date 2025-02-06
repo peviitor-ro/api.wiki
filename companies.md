@@ -15,7 +15,7 @@
 - **Method:** `GET`  
 - **Endpoint name:** `/companies`  
 - **Request Parameters:**  
-  - `count` (optional) – Must be either `true` or `false`
+  - `count` – Must be either `true` or `false`
 - **Response Format:** application/json; charset=utf-8   
 
 #### **Expected Data Format**  
