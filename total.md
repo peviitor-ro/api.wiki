@@ -1,3 +1,5 @@
+[total endpoint in QA ](http://peviitorqa.go.ro/api/v0/total/)
+
 #### **Request and Response Structure**  
 - **Method:** `GET`  
 - **Endpoint name:** `/total`  
