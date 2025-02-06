@@ -57,7 +57,7 @@
 - Fetches job data from the **SOLR search index** (`jobs` core).  
 - Uses **facet fields** to count unique companies that have job postings.  
 - Only companies with **at least one job posting** are included in the count.  
-- Supports an optional parameter (count=true or count=false) to return the job count for each company. Any other value will result in a 400 Bad Request error.
+- Supports an optional parameter (`count=true` or `count=false`) to return the job count for each company. Any other value will result in a `400 Bad Request error`.
 
 #### **Database Schema Used**  
 - The API retrieves job and company data from a **SOLR search index** (`jobs` core).  
