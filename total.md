@@ -4,6 +4,11 @@
 
 [/total/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/General/get_total_)
 
+
+`curl -X 'GET' \
+  'http://peviitorqa.go.ro/api/v0/total/' \
+  -H 'accept: application/json'`
+
 ***
 ***
 
