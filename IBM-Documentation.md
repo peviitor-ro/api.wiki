@@ -1,3 +1,4 @@
+# /total/
 #### **Request and Response Structure**  
 - **Method:** `GET`  
 - **Endpoint:** `/total`  
