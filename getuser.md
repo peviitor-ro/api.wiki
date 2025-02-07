@@ -59,7 +59,7 @@
 ```json
 {
     "error": "<message>",
-    "code": <number>
+    "code": "<number>"
 }
 ```
 
