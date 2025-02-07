@@ -16,7 +16,7 @@
 ## Request and Response Structure
 
 - **Method:** `GET`
-- **Endpoint name:** `/getjobs`
+- **Endpoint name:** `/jobs`
 - **Request Parameters:**
   - `start` (optional) – The offset for job listings (must be a positive number).
 - **Response Format:** `application/json; charset=utf-8`
