@@ -2,7 +2,7 @@
 
 
 
-[/updateuser/ endpoint in SWAGGER-UI](http://localhost:8080/swagger-ui/#/User/put_updateuser_)
+[/updateuser/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/User/put_updateuser_)
 
 
 `curl -X 'PUT' \
