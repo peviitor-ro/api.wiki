@@ -25,44 +25,50 @@
 
 ```json
 {
-    "response": {
-        "numFound": "<number>",
-        "start": "<number>",
-        "docs": [
-            {
-                "job_link": ["<string>"],
-                "job_title": ["<string>"],
-                "company": ["<string>"],
-                "city": ["<string>"],
-                "country": ["România"],
-                "remote": ["<string>"],
-                "id": "<UUID>"
-            },
-            {
-                "job_link": ["<string>"],
-                "job_title": ["<string>"],
-                "company": ["<string>"],
-                "city": ["<string>"],
-                "country": ["România"],
-                "remote": ["<string>"],
-                "id": "<UUID>"
-            },
-            {"..."}
-        ]
-    }
+  "response": {
+    "numFound": "<number>",
+    "start": "<number>",
+    "numFoundExact": true,
+    "docs": [
+      {
+        "job_link": [
+          "<string>"
+        ],
+        "job_title": [
+          "<string>"
+        ],
+        "company": [
+          "<string>"
+        ],
+        "company_str": "<string>",
+        "hiringOrganization.name": [
+          "<string>"
+        ],
+        "country": [
+          "<string>"
+        ],
+        "city": [
+          "<string>"
+        ],
+        "id": "<UUID>"
+      },   
+      {"..."}
+             ]
 }
 ```
 
 - `numFound`: Total number of job postings available in the SOLR index.
-- `start`: The offset for job listings.
+- `start`: The offset for retrieving job listings.
+- `numFoundExact`: Boolean flag indicating if the count is exact.
 - `docs`: Contains job details.
 - `job_link`: URL to apply for the job.
 - `job_title`: The title of the job.
 - `company`: The company offering the job.
+- `company_str`: The string representation of the company name.
+- `hiringOrganization.name`: Alternative field for the company name.
+- `country`: The country where the job is available.
 - `city`: The city where the job is located.
-- `country`: Always `România`.
-- `remote`: Specifies if the job is `remote`, `hybrid`, or `on-site`.
-- `id`: Unique identifier for the job posting.
+- `id`: Unique identifier for the job posted.
 
 ## List of Status Codes and Error Messages
 
