@@ -13,6 +13,72 @@
 
 ***
 ***
+# Technical Documentation: Delete Jobs Endpoint
+
+## Request and Response Structure
+
+- **Method:** `DELETE`
+- **Endpoint name:** `/cleanjobs`
+- **Request Parameters:**
+  - `company` – The company name whose jobs are to be deleted (passed via request body).
+
+- **Response Format:** `application/json; charset=utf-8`
+
+## Expected Data Format
+
+### Request Body
+```json
+{
+    "company": "<string>"
+}
+```
+
+## List of Status Codes and Error Messages
+- **`200 OK`** – Request successful, returns list of companies and job counts if applicable.  
+- **`400 Bad Request`** – Invalid request parameters or missing required fields.   
+- **`401 Unauthorized`** – Authentication is required or invalid credentials.  
+- **`403 Forbidden`** – Access denied due to insufficient permissions.  
+- **`404 Not Found`** – The requested endpoint or resource does not exist.  
+- **`405 Method Not Allowed`** – Only `GET` requests are supported.  
+- **`500 Internal Server Error`** – An unexpected error occurred on the server.  
+- **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
+- **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory.  
+  
+  ```json
+  {
+    "error": "<message>",
+    "code": "<number>"
+  }
+  ```  
+
+## Business Logic Applied
+- Verifies the request method is `DELETE`.
+- Reads the `company` from the request body.
+- Queries the SOLR server to count jobs for the specified company.
+- If no jobs are found, returns a `200` with a message indicating zero jobs.
+- If jobs are found, sends a delete request to the SOLR server to remove them.
+- Returns a success response with the number of deleted jobs.
+- Handles errors such as missing parameters and SOLR downtime gracefully.
+
+## Security Measures
+- **CORS policy:** Open to all (`Access-Control-Allow-Origin: *`).
+- **Rate Limits:** Not specified but should be implemented for production.
+
+## Dependencies
+- **SOLR Search Server** – Required for querying and deleting job data.
+- **PHP `file_get_contents` function** – Fetches SOLR API responses.
+
+## Known Limitations & Edge Cases
+- **SOLR Downtime:** Returns a `503` error if SOLR is unreachable.
+- **Empty Dataset:** If no jobs match the provided company, a `200` response is returned with zero jobs deleted.
+- **Non-negative counts**: `jobcount` will always be a non-negative integer. 
+- **Invalid Request Method:** Returns `405 Method Not Allowed` for methods other than `DELETE`.
+- **Security Risks:** Currently, no authentication is required.
+- **To do**:  Secure the endpoint with API keys or tokens.
+- **To do**:  To prevent abuse of the endpoint.
+- **To do**:  Protect SOLR with `security.json` and IP whitelisting.
+
 
 
 ***
