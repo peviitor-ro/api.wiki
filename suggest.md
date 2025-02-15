@@ -1,14 +1,13 @@
-[/logo/add/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/logo/add/)
+[/suggest/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/suggest/)
 
 
 
-[/logo/add/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/post_logo_add_)
+[/suggest/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Search/get_suggest_)
 
 
-`curl -X 'POST' \
-  'http://peviitorqa.go.ro/api/v0/logo/add/?id=eu&logo=eu' \
-  -H 'accept: application/json' \
-  -d ''`
+`curl -X 'GET' \
+  'http://peviitorqa.go.ro/api/v0/suggest/?q=<string>' \
+  -H 'accept: application/json'`
 
 ***
 ***
