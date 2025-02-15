@@ -11,7 +11,7 @@
 - **Response Format:** `application/json; charset=utf-8`
 
 ## Expected Data Format
-### Request Body
+### Request Body/ Parameters
 ```json
 {
     "id": "<string>",
