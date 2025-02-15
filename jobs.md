@@ -11,6 +11,7 @@
 
 ***
 ***
+
 # Technical Documentation
 
 ## Request and Response Structure
