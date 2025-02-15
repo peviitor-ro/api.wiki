@@ -1,3 +1,18 @@
+[/logo/add/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/logo/add/)
+
+
+
+[/logo/add/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/post_logo_add_)
+
+
+`curl -X 'POST' \
+  'http://peviitorqa.go.ro/api/v0/logo/add/?id=eu&logo=eu' \
+  -H 'accept: application/json' \
+  -d ''`
+
+***
+***
+
 # Technical Documentation: Add Logo Endpoint
 
 ## Request and Response Structure
