@@ -5,9 +5,7 @@
 [/logo/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/get_logo_)
 
 
-`curl -X 'GET' \
-  'http://peviitorqa.go.ro/api/v0/logo/' \
-  -H 'accept: application/json'`
+`curl -X GET http://peviitorqa.go.ro/api/v0/logo/ \ -H 'accept: application/json'`
 
 ***
 ***
