@@ -4,8 +4,12 @@
 
 [/logo/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/get_logo_)
 
-
+### Windows
 `curl -X GET http://peviitorqa.go.ro/api/v0/logo/ \ -H 'accept: application/json'`
+
+### Linux
+`curl -X 'GET'   'http://localhost:8080/api/v0/random/'   -H 'accept: application/json'`
+
 
 ***
 ***
