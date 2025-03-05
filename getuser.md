@@ -37,7 +37,7 @@
 - `url`: The company's careers page URL.
 - `company`: The company associated with the user.
 - `apikey`: The API key assigned to the user.
-- `logo`: The company's logo.
+- `logo`: The logo URL of the company.
 
 ## List of Status Codes and Error Messages
 
