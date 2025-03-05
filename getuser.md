@@ -28,18 +28,16 @@
     "id": "<string>",
     "url": ["<string>"],
     "company": ["<string>"],
-    "apikey": ["<string>"], 
     "logo": ["<string>"],
-    "_root_":"<string>"
+    "apikey": ["<string>"]
 }
 ```
 
 - `id`: The unique identifier for the user (email address).
 - `url`: The company's careers page URL.
 - `company`: The company associated with the user.
-- `apikey`: The API key assigned to the user.
 - `logo`: The logo URL of the company.
-- `_root_`:  The root document for user.
+- `apikey`: The API key assigned to the user.
 
 ## List of Status Codes and Error Messages
 
