@@ -30,6 +30,7 @@
     "company": ["<string>"],
     "apikey": ["<string>"], 
     "logo": ["<string>"],
+    "_root_":"<string>"
 }
 ```
 
@@ -38,6 +39,7 @@
 - `company`: The company associated with the user.
 - `apikey`: The API key assigned to the user.
 - `logo`: The logo URL of the company.
+- `_root_`:  The root document for user.
 
 ## List of Status Codes and Error Messages
 
