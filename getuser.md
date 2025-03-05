@@ -26,15 +26,10 @@
 ```json
 {
     "id": "<string>",
-    "url": [
-        "<string>"
-    ],
-    "company": [
-        "<string>"
-    ],
-    "apikey": [
-        "<string>"
-    ]
+    "url": ["<string>"],
+    "company": ["<string>"],
+    "apikey": ["<string>"], 
+    "logo": ["<string>"],
 }
 ```
 
@@ -42,6 +37,7 @@
 - `url`: The company's careers page URL.
 - `company`: The company associated with the user.
 - `apikey`: The API key assigned to the user.
+- `logo`: The company's logo.
 
 ## List of Status Codes and Error Messages
 
