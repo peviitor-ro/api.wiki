@@ -32,11 +32,11 @@
     "response": {
         "numFound": <integer>,
         "docs": [
-            { "job_title": "<string>", 
-              "company": "<string>", 
+            { "job_title": ["<array>"], 
+              "company": ["<array>"], 
               "city": ["<array>"], 
-              "remote": "<string>", 
-              "job_link": "<string>", 
+              "remote": ["<array>"], 
+              "job_link": ["<array>"], 
               "id": "<string>" 
             }
         ]
