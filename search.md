@@ -19,7 +19,7 @@
 - **Method:** `GET`
 - **Endpoint name:** `/search`
 - **Request Parameters:**
-  - `q` – Search query string (optional, defaults to all jobs if not provided).
+  - `q` – Search query string (required).
   - `start` – The starting index for pagination.
   - `rows` – Number of job records to retrieve per request.
   - `sort` – Sorting criteria (e.g., `date`, `relevance`).
