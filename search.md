@@ -106,7 +106,6 @@ The objective of this project is to develop an API endpoint that allows users to
 1. **Functionality:**
    - The endpoint should accept a search query as input.
    - It should return a list of job listings that match the search query.
-   - The endpoint should support pagination to limit the number of results per page.
 
 2. **Error Handling:**
    - The endpoint should handle errors gracefully, providing meaningful error messages to users.
