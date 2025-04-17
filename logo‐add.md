@@ -4,11 +4,16 @@
 
 [/logo/add/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/post_logo_add_)
 
+Linux
 
 `curl -X 'POST' \
-  'http://peviitorqa.go.ro/api/v0/logo/add/?id=eu&logo=eu' \
+  'http://peviitorqa.go.ro/api/v0/logo/add/?id=id&logo=logo' \
   -H 'accept: application/json' \
   -d ''`
+
+Windows
+
+`curl -X POST "http://peviitorqa.go.ro/api/v0/logo/add/?id=id&logo="www.logo.com" -H "accept: application/json"`
 
 ***
 ***
