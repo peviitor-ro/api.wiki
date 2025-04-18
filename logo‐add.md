@@ -45,6 +45,7 @@ Windows
 - **`401 Unauthorized`** – Authentication is required or invalid credentials.  
 - **`403 Forbidden`** – Access denied due to insufficient permissions.  
 - **`404 Not Found`** – The requested endpoint or resource does not exist.  
+- **`409 Conflict`** - The logo is already registered with another company into the data base.
 - **`405 Method Not Allowed`** – Only `GET` requests are supported.  
 - **`500 Internal Server Error`** – An unexpected error occurred on the server.  
 - **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
@@ -75,6 +76,7 @@ Windows
 ## Known Limitations & Edge Cases
 - **SOLR Downtime:** Returns `503 Service Unavailable` if SOLR is unreachable.
 - **Missing Parameters:** Returns `400 Bad Request` if `id` or `logo` is not provided.
+- **Avoiding Duplicated:** Returns `409 Conflict` if `logo` already exists.
 - **Non-empty string**: All fields must be non-empty. 
 - **Security Risks:** No authentication currently implemented.
 - **To do:** Secure the endpoint using API keys.
@@ -93,6 +95,7 @@ The objective of this project is to develop an API endpoint that adds or updates
    - The endpoint should accept a company identifier and logo URL as input.
    - It should add or update the company logo in the SOLR index.
    - The endpoint should overwrite existing data if the company identifier already exists.
+   - The endpoint does not allow inserting the same logo for 2 companies.
 
 2. **Error Handling:**
    - The endpoint should handle errors gracefully, providing meaningful error messages to users.
