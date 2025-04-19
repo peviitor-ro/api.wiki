@@ -60,7 +60,7 @@ Windows
 
 ## Business Logic Applied
 - Verifies the request method is `POST`.
-- Reads `id` and `logo` from query parameters.
+- Reads `id` and `logo` from body.
 - Validates that both `id` and `logo` are provided.
 - Sends a request to the SOLR server to insert or update the logo for the specified `id`.
 - Responds with a success message or appropriate error code.
