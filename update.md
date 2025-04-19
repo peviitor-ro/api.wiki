@@ -51,7 +51,7 @@
 - **`401 Unauthorized`** – Authentication is required or invalid credentials.  
 - **`403 Forbidden`** – Access denied due to insufficient permissions.  
 - **`404 Not Found`** – The requested endpoint or resource does not exist.  
-- **`405 Method Not Allowed`** – Only `GET` requests are supported.  
+- **`405 Method Not Allowed`** – Only `PUT` requests are supported.  
 - **`500 Internal Server Error`** – An unexpected error occurred on the server.  
 - **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
