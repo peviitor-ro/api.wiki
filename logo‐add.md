@@ -46,7 +46,7 @@ Windows
 - **`403 Forbidden`** – Access denied due to insufficient permissions.  
 - **`404 Not Found`** – The requested endpoint or resource does not exist.  
 - **`409 Conflict`** - The logo is already registered with another company into the data base.
-- **`405 Method Not Allowed`** – Only `GET` requests are supported.  
+- **`405 Method Not Allowed`** – Only `POST` requests are supported.  
 - **`500 Internal Server Error`** – An unexpected error occurred on the server.  
 - **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
