@@ -1,3 +1,134 @@
+[/logo/delete/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/logo/delete/)
+
+
+[/logo/delete/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/delete_logo_delete_)
+
+`curl -X 'DELETE' \
+  'http://localhost:8080/api/v0/logo/delete/?id=id' \
+  -H 'accept: application/json'`
+
+# Technical Documentation
+
+## Request and Response Structure
+
+- **Method:** `DELETE`
+- **Endpoint name:** `/logo/delete`
+- **Request Parameters:**
+  - `id` – The unique identifier of the company to be deleted.
+- **Response Format:** `application/json; charset=utf-8`
+
+---
+
+## Expected Data Format
+
+### Request Format
+
+**Query String Parameter:**
+```
+{
+    "message": "Document with ID <id> has been successfully deleted.",
+    "response": {
+        "responseHeader": {
+            "status": 0,
+            "QTime": <number>
+        }
+    }
+}
+```
+
+### Example Request
+```http
+DELETE /logo/delete?id=logo_12345
+```
+
+---
+
+## Example Response
+
+### Success
+```json
+{
+  "message": "Document with ID logo_12345 has been successfully deleted.",
+  "response": {
+    "responseHeader": {
+      "status": 0,
+      "QTime": 5
+    }
+  }
+}
+```
+
+### Error
+```json
+{
+  "error": "Document ID is required",
+  "code": 400
+}
+```
+
+---
+
+## List of Status Codes and Error Messages
+
+- **`200 OK`** – Logo deleted successfully.
+- **`400 Bad Request`** – Missing required `id` parameter or malformed request.
+- **`401 Unauthorized`** – Invalid SOLR credentials.
+- **`403 Forbidden`** – Access denied due to lack of proper credentials.
+- **`404 Not Found`** – Document with given ID does not exist (handled on SOLR side).
+- **`405 Method Not Allowed`** – Only `DELETE` requests are supported.
+- **`500 Internal Server Error`** – An unexpected error occurred.
+- **`503 Service Unavailable`** – SOLR server is down or unreachable.
+
+---
+
+## Business Logic Applied
+
+- Loads environment variables (SOLR credentials and server URL) from a `.env` file.
+- Verifies that `id` query parameter is present.
+- Deletes the document from the SOLR `logo` core using its ID.
+- Commits the deletion immediately using `commit=true`.
+- Uses HTTP Basic Authentication with credentials loaded from `.env`.
+
+---
+
+## Security Measures
+
+- **CORS policy:** Open to all (`Access-Control-Allow-Origin: *`).
+- **Authentication:** Uses Basic Auth via `SOLR_USER` and `SOLR_PASS` from environment.
+- **Authorization:** Assumes correct credentials grant deletion rights.
+- **Rate Limits:** Not implemented but recommended for production environments.
+
+---
+
+## Dependencies
+
+- **SOLR Search Server** – Required for storing and deleting logo documents.
+- **cURL (PHP)** – Used to make HTTP requests to SOLR server.
+- **`.env` File** – Stores environment-specific variables securely:
+  - `LOCAL_SERVER`
+  - `SOLR_USER`
+  - `SOLR_PASS`
+
+---
+
+## Known Limitations & Edge Cases
+
+- **Missing ID Parameter**: Returns `400 Bad Request` if `id` is not provided.
+- **SOLR Downtime**: Returns `503` if SOLR is unreachable or times out.
+- **Authentication Failure**: Returns error if SOLR user/pass is incorrect.
+- **Improper .env Setup**: If `.env` is missing or invalid, server exits with error.
+- **Response Parsing**: SOLR responses are passed as-is without deep parsing.
+- **To do**:
+  - Handle SOLR 404 errors explicitly.
+  - Implement logging and audit trails.
+  - Restrict access via IP or secure tokens.
+
+
+***
+
+***
+
+
 # Business Requirement Document: Delete Company Logo Endpoint
 
 ## Objective:
@@ -50,3 +181,5 @@ The objective of this project is to develop an API endpoint that deletes a compa
 
 - **Risk:** Unauthorized access could lead to data breaches.
   - **Mitigation:** Implement robust security measures, including authentication and authorization checks.
+
+***
