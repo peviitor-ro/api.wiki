@@ -26,29 +26,15 @@
 **Query String Parameter:**
 ```
 {
-    "message": "Document with ID <id> has been successfully deleted.",
-    "response": {
-        "responseHeader": {
-            "status": 0,
-            "QTime": <number>
-        }
-    }
+    "id":"<id>"
 }
-```
-
-### Example Request
-```http
-DELETE /logo/delete?id=logo_12345
-```
-
----
 
 ## Example Response
 
 ### Success
 ```json
 {
-  "message": "Document with ID logo_12345 has been successfully deleted.",
+  "message": "Document with ID <id> has been successfully deleted.",
   "response": {
     "responseHeader": {
       "status": 0,
@@ -61,8 +47,8 @@ DELETE /logo/delete?id=logo_12345
 ### Error
 ```json
 {
-  "error": "Document ID is required",
-  "code": 400
+    "error": "<message>",
+    "code": "<number>"
 }
 ```
 
@@ -70,14 +56,16 @@ DELETE /logo/delete?id=logo_12345
 
 ## List of Status Codes and Error Messages
 
-- **`200 OK`** – Logo deleted successfully.
-- **`400 Bad Request`** – Missing required `id` parameter or malformed request.
-- **`401 Unauthorized`** – Invalid SOLR credentials.
-- **`403 Forbidden`** – Access denied due to lack of proper credentials.
-- **`404 Not Found`** – Document with given ID does not exist (handled on SOLR side).
-- **`405 Method Not Allowed`** – Only `DELETE` requests are supported.
-- **`500 Internal Server Error`** – An unexpected error occurred.
-- **`503 Service Unavailable`** – SOLR server is down or unreachable.
+- **`200 OK`** – Request successful, returns list of companies and job counts if applicable.  
+- **`400 Bad Request`** – Invalid request parameters or missing required fields.   
+- **`401 Unauthorized`** – Authentication is required or invalid credentials.  
+- **`403 Forbidden`** – Access denied due to insufficient permissions.  
+- **`404 Not Found`** – The requested endpoint or resource does not exist.  
+- **`405 Method Not Allowed`** – Only `DELETE` requests are supported.  
+- **`500 Internal Server Error`** – An unexpected error occurred on the server.  
+- **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
+- **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory.   
 
 ---
 
