@@ -15,14 +15,14 @@
 
 ## Request and Response Structure
 
-- **Method:** `PUT`
+- **Method:** `PATCH`
 - **Endpoint name:** `/updateuser`
 - **Request Parameters:**
+  - `apikey` (required) – The API key assigned to the user.
   - `id` – The unique identifier for the user (email address encoded as a URL parameter).
   - `url` – The company's careers page URL.
   - `company` – The company associated with the user.
   - `logo` – The logo URL of the company.
-  - `apikey` – The API key assigned to the user.
 
 - **Response Format:** `application/json; charset=utf-8`
 
@@ -41,12 +41,12 @@
 
 ## List of Status Codes and Error Messages
 
-- **`200 OK`** – Request successful, returns list of companies and job counts if applicable.  
+- **`200 OK`** – Request successful, the user document was updated.  
 - **`400 Bad Request`** – Invalid request parameters or missing required fields.   
 - **`401 Unauthorized`** – Authentication is required or invalid credentials.  
 - **`403 Forbidden`** – Access denied due to insufficient permissions.  
-- **`404 Not Found`** – The requested endpoint or resource does not exist.  
-- **`405 Method Not Allowed`** – Only `PUT` requests are supported.  
+- **`404 Not Found`** – No user found with the specified `apikey`.  
+- **`405 Method Not Allowed`** – Only `PATCH` requests are supported.  
 - **`500 Internal Server Error`** – An unexpected error occurred on the server.  
 - **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
@@ -55,36 +55,36 @@
 ```json
 {
     "error": "<message>",
-    "code": "<number>"
+    "code": <number>
 }
 ```
 
 ## Business Logic Applied
 
 - Fetches user data from the **SOLR search index** (`auth` core).
-- If the requested `id` is not found, a `404 Not Found` response is returned.
-- Updates only the provided fields while maintaining existing values in SOLR.
-- If SOLR is unavailable, a `503 Service Unavailable` error is returned.
+- Identifies user using the `apikey` and returns a `404 Not Found` if no match.
+- Updates only the fields provided in the request payload while preserving other fields.
+- On successful update, the modified document is returned in the response.
 
 ## Security Measures
 
 - **CORS policy:** Open to all (`Access-Control-Allow-Origin: *`).
 - **Authentication & Authorization:** Not implemented in the current version.
-- **Rate Limits:** Not specified but should be considered for production.
+- **Rate Limits:** Not specified but should be considered for production environments.
 
 ## Dependencies
 
 - **SOLR Search Server** – Required to fetch and update user data.
-- **PHP `file_get_contents` function** – Fetches SOLR API response.
+- **PHP `file_get_contents` function** – Used to communicate with the SOLR server.
 
 ## Known Limitations & Edge Cases
 
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.
-- **Empty Dataset**: If no user exists with the given ID, the API returns "There are no users to display".
-- **Non-empty string**: All fields must be non-empty. 
-- **Unique Values**: Api keys are uniquely determined.
-- **Invalid ID Format**: If `id` is not provided or is improperly formatted, a `400 Bad Request` error is returned.
-- **Security Risks**: API keys are returned in the response, which may pose security concerns.
+- **Empty Dataset**: If no user exists with the given API key, a `404 Not Found` is returned.
+- **Non-empty Fields**: All provided fields must contain valid, non-empty strings.
+- **Unique Values**: API keys must be unique for each user.
+- **Invalid ID Format**: Missing or invalid `apikey` values return a `400 Bad Request` error.
+- **Security Risks**: API keys and updated data are echoed in the response. Secure handling is advised.
 - **To do**: Implement authentication for accessing user data.
 - **To do**: Secure SOLR with `security.json`.
 - **To do**: Protect SOLR by IP whitelist.
@@ -100,9 +100,9 @@ The objective of this project is to develop an API endpoint that updates user in
 ## Key Requirements:
 
 1. **Functionality:**
-   - The endpoint should accept a user identifier and updated field values as input.
+   - The endpoint should accept an apikey and updated field values as input (it should receive in body apikey and at least one more field).
    - It should update the corresponding user's information in the SOLR index.
-   - The endpoint should support updating fields such as URL, company, logo, and API key.
+   - The endpoint should support updating fields such as URL, company, logo, and id.
 
 2. **Error Handling:**
    - The endpoint should handle errors gracefully, providing meaningful error messages to users.
