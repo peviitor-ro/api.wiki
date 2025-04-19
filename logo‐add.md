@@ -31,7 +31,7 @@ Windows
 - **Response Format:** `application/json; charset=utf-8`
 
 ## Expected Data Format
-### Request Body/ Parameters
+### Request Body
 ```json
 {
     "id": "<string>",
