@@ -19,7 +19,8 @@
 - **Method:** `GET`
 - **Endpoint name:** `/jobs`
 - **Request Parameters:**
-  - `start` (optional) – The offset for job listings (must be a positive number).
+  - `start_page` (optional) – First page of jobs displayed (must be a positive number).
+  - `stop_page` (optional) – Last page of jobs displayed (must be a positive number).
 - **Response Format:** `application/json; charset=utf-8`
 
 ## Expected Data Format
@@ -94,20 +95,20 @@
 ## Specific Conditions or Filters Applied
 
 - Fetches job data from the **SOLR search index** (`jobs` core).
-- If `start` parameter is provided, it must be a positive number.
+- If `start_page` and `stop_page` parameters are provided, they must be a positive number.
 - If SOLR is unavailable, a `503 Service Unavailable` error is returned.
 
 ## Database Schema Used
 
 - Queries **SOLR search index** (`jobs` core) for job data.
 - Uses `numFound` from the initial query to determine the total number of jobs.
-- Selects jobs based on `start` parameter if provided.
+- Selects jobs based from `start_page` parameter to `stop_page` parameter (e.g.: start_page = 1 and stop_page = 4, it will return jobs from 0 to 300.).
 
 ## Business Logic Applied
 
-- Queries all job listings using `q=*:*` and `rows=100`.
+- Queries all job listings using `q=*:*`, `rows=100` and `start=0`.
 - If no jobs are found, returns a `"There are no jobs to display"` message.
-- If `start` is invalid (non-numeric or non-positive), returns a `400 Bad Request` error.
+- If `start_page` or `stop_page` is invalid (non-numeric or non-positive), returns a `400 Bad Request` error.
 - If SOLR is unavailable, a `503 Service Unavailable` error is returned.
 
 ## Security Measures
@@ -125,9 +126,9 @@
 
 - **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.
 - **Empty Dataset**: If no jobs exist, API returns "There are no jobs to display". 
-- **Non-negative counts**: `total` and `start` will always be a non-negative integer. 
+- **Non-negative counts**: `total` and `start` will always be a positive integer. 
 - **Non-empty string**: All fields must be non-empty.
-- **Invalid `start` Parameter**: If `start` is not a positive number or null, API returns a `400 Bad Request` error.
+- **Invalid `start_page` or `stop_page` Parameters**: If `start_page` or `stop_page` are not a positive number or null, API returns a `400 Bad Request` error.
 - **Performance Issues**: Large datasets may cause response delays due to SOLR queries.
 - **Random Job Selection**: Some jobs may be retrieved more frequently due to SOLR’s underlying data distribution.
 - **To do**: Secure SOLR with `security.json`.
@@ -146,8 +147,8 @@ The objective of this project is to develop an API endpoint that retrieves a lis
 
 1. **Functionality:**
    - The endpoint should retrieve a list of job listings from the SOLR index.
-   - It should support pagination by allowing users to specify a starting point for the results.
-   - The endpoint should return a limited number of results per page (e.g., 100 jobs).
+   - It should support pagination by allowing users to specify a starting and stopping points for the results.
+   - The endpoint should return 100 results per page.
 
 2. **Error Handling:**
    - The endpoint should handle errors gracefully, providing meaningful error messages to users.
