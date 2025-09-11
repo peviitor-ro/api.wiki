@@ -62,6 +62,8 @@
     "error": "<message>",
     "code": "<number>"
 }
+```
+
 
 ## Business Logic Applied
 - Validates the `PUT` method and handles preflight `OPTIONS` requests.
