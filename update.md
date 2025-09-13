@@ -75,7 +75,7 @@
 - **Method Restriction:** Only `PUT` requests allowed.
 
 ## Dependencies
-- **SOLR Search Server** – Required to update job data.
+- **SOLR Search Server** – Required to add job data.
 - **PHP `curl` and `stream_context_create`** – Used to communicate with SOLR API.
 
 ## Known Limitations & Edge Cases
@@ -92,29 +92,29 @@
 ***
 
 
-# Business Requirement Document: Update Job Listings Endpoint
+# Business Requirement Document: Add Job Listings Endpoint
 
 ## Objective:
-The objective of this project is to develop an API endpoint that updates job listings in a SOLR index. This endpoint will be used to manage job data efficiently by updating existing job listings.
+The objective of this project is to develop an API endpoint that adds job listings in a SOLR index. This endpoint will be used to manage job data efficiently by updating existing job listings.
 
 ## Key Requirements:
 
 1. **Functionality:**
    - The endpoint should accept job details such as job title, company, city, and job link as input.
-   - It should update the corresponding job listing in the SOLR index.
+   - It should add the corresponding job listing in the SOLR index.
    - The endpoint should support normalization of city names to ensure consistency.
 
 2. **Error Handling:**
    - The endpoint should handle errors gracefully, providing meaningful error messages to users.
-   - Specific error handling should include scenarios where required parameters are missing or the update operation fails.
+   - Specific error handling should include scenarios where required parameters are missing or the add operation fails.
 
 3. **User Experience:**
    - The endpoint should respond quickly to ensure a seamless user experience.
    - The response should include a clear success message or error details.
 
 4. **Data Integrity:**
-   - Ensure that the updated job data is accurate and consistent.
-   - The endpoint should only update data for the specified job listing.
+   - Ensure that the added job data is accurate and consistent.
+   - The endpoint should only add data for the specified job listing.
 
 5. **Security:**
    - Implement appropriate security measures to protect user data and prevent unauthorized access to the SOLR index.
@@ -124,7 +124,7 @@ The objective of this project is to develop an API endpoint that updates job lis
 
 ## Acceptance Criteria:
 
-- The endpoint successfully updates job listings in the SOLR index.
+- The endpoint successfully adds job listings in the SOLR index.
 - The endpoint returns a clear success message or error details.
 - Error messages are clear and informative for users.
 - The endpoint responds within an acceptable time frame.
@@ -136,7 +136,7 @@ The objective of this project is to develop an API endpoint that updates job lis
 
 ## Risks and Mitigation Strategies:
 
-- **Risk:** Technical issues with the SOLR index could prevent job updates.
+- **Risk:** Technical issues with the SOLR index could prevent job adds.
   - **Mitigation:** Regularly monitor the SOLR index for errors and perform maintenance as needed.
 
 - **Risk:** High traffic could impact performance.
