@@ -53,41 +53,25 @@ curl -X DELETE "http://peviitorqa.go.ro/api/v6/firme/brand/delete/" ^
 ---
 
 ## List of Status Codes and Error Messages
-
-* **`200 OK`** – Brands successfully deleted from the company record in SOLR.
-* **`400 Bad Request`** – Missing `id` or `brands` in the request body.
-* **`405 Method Not Allowed`** – Only `DELETE` method is allowed.
-* **`500 Internal Server Error`** – `PROD_SERVER` not set or Solr request failed.
-* **`503 Service Unavailable`** – SOLR server is down or unreachable.
-
-### Example Responses
-
-* **Success Response (`200 OK`):**
-
-```json
-{
-    "responseHeader": {
-        "status": 0,
-        "QTime": 1
-    }
-}
+- **`200 OK`** – Request successful, returns list of companies and job counts if applicable.  
+- **`400 Bad Request`** – Invalid request parameters or missing required fields.   
+- **`401 Unauthorized`** – Authentication is required or invalid credentials.  
+- **`403 Forbidden`** – Access denied due to insufficient permissions.  
+- **`404 Not Found`** – The requested endpoint or resource does not exist.  
+- **`409 Conflict`** - The logo is already registered with another company into the data base.
+- **`405 Method Not Allowed`** – Only `POST` requests are supported.  
+- **`500 Internal Server Error`** – An unexpected error occurred on the server.  
+- **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
+- **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
+- **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory.  
+  
+  ```json
+  {
+    "error": "<message>",
+    "code": "<number>"
+  }
 ```
 
-* **Error Response (`400 Bad Request`):**
-
-```json
-{
-    "error": "Missing id or brands"
-}
-```
-
-* **Error Response (`500 Internal Server Error`):**
-
-```json
-{
-    "error": "PROD_SERVER is not set in api.env"
-}
-```
 
 ## Business Logic Applied
 
