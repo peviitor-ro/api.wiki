@@ -71,7 +71,7 @@ curl -X DELETE "http://peviitorqa.go.ro/api/v6/firme/brand/delete/" ^
     "code": "<number>"
   }
 
-
+---
 
 ## Business Logic Applied
 
