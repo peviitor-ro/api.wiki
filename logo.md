@@ -1,49 +1,50 @@
-[/logo/ endpoint in QA ](http://peviitorqa.go.ro/api/v0/logo/)
+[/firme/logo/ endpoint in QA](http://zimbor.go.ro:8091/api/v6/firme/logo/)
 
-
-
-[/logo/ endpoint in SWAGGER-UI](http://peviitorqa.go.ro/swagger-ui/#/Logo/get_logo_)
+[/firme/logo/ endpoint in SWAGGER-UI](http://zimbor.go.ro:8091/swagger-ui/#/Firme/get_firme_logo_)
 
 ### Windows
-`curl -X GET http://peviitorqa.go.ro/api/v0/logo/ \ -H 'accept: application/json'`
+
+`curl -X GET "http://zimbor.go.ro:8091/api/v6/firme/logo/?logo=https://example.com/logo.png" -H "accept: application/json"`
 
 ### Linux
-`curl -X 'GET'   'http://localhost:8080/api/v0/random/'   -H 'accept: application/json'`
 
+`curl -X 'GET' \
+  'http://zimbor.go.ro:8091/api/v6/firme/logo/?logo=https://example.com/logo.png' \
+  -H 'accept: application/json'`
 
-***
-***
+---
+
+---
 
 # Technical Documentation
 
-#### **Request and Response Structure**  
+#### **Request and Response Structure**
 
-- **Method:** `GET`  
-- **Endpoint name:** `/logo`  
-- **Request Parameters:** None  
-- **Response Format:** `application/json; charset=utf-8`    
+* **Method:** `GET`
+* **Endpoint name:** `/firme/logo/`
+* **Request Parameters:**
 
-#### **Expected Data Format**  
+  * `logo` (string) – URL or identifier for the logo (required).
+* **Response Format:** `application/json; charset=utf-8`
+
+#### **Expected Data Format**
+
+**Request Example:**
+
+```
+GET /firme/logo/?logo=https://example.com/logo.png
+```
+
+**Response Example:**
 
 ```json
 {
-  "total": "<number>",
-  "companies": [
-    {
-      "name": "<string>",
-      "logo": "<string>"
-    }
-  ]
+  "cui": "12345678",
+  "denumire": "Company A"
 }
 ```
 
-- `total`: Total number of companies with available logos.  
-- `companies`: List of companies with their respective logos.  
-- `name`: Unique identifier (`id`) of the company.  
-- `logo`: URL of the company's logo.  
-
 #### **List of Status Codes and Error Messages**  
-
 - **`200 OK`** – Request successful, returns list of companies and job counts if applicable.  
 - **`400 Bad Request`** – Invalid request parameters or missing required fields.   
 - **`401 Unauthorized`** – Authentication is required or invalid credentials.  
@@ -54,51 +55,63 @@
 - **`502 Bad Gateway`** – The primary and fallback servers are both unreachable.  
 - **`503 Service Unavailable`** – The SOLR server is down or unreachable.  
 - **`507 Insufficient Storage`** – SOLR or API server runs out of space/memory.  
-
+  
   ```json
   {
     "error": "<message>",
     "code": "<number>"
   }
-  ```
+  ```  
 
-#### **Specific Conditions or Filters Applied**  
+#### **Specific Conditions or Filters Applied**
 
-- Fetches company logo data from the **SOLR search index** (`auth` core).  
-- Only companies that have a **logo field** are included in the response.  
-- If SOLR is unavailable, returns a `503 Service Unavailable` error.  
+* Queries the **`firme`** Solr core for documents matching the provided logo.
+* Returns only the first document found.
+* Filters the result to include only `denumire` (company name) and `id` (CUI).
 
-#### **Database Schema Used**  
+#### **Database Schema Used**
 
-- Queries **SOLR search index** (`auth` core) for company data.  
-- Filters only documents where the `logo` field exists (`q=logo:*`).  
-- Uses `rows=20000000` to retrieve all available records.  
+* **Solr core:** `firme`
+* **Queried fields:** `logo`, `denumire`, `id`
+* **Query example:** `q=logo:"<logo>"`
 
-#### **Business Logic Applied**  
+#### **Business Logic Applied**
 
-- Queries all companies with logos using `q=logo:*`.  
-- If SOLR is unavailable, returns an error message.  
-- Extracts the `id` as the company name and the first `logo` URL.  
+* Validates the presence of the `logo` parameter.
+* Uses Basic Authentication with Solr credentials from `bootstrap.php`.
+* Constructs a query to match documents by their `logo` field.
+* Returns a JSON object containing the company’s `id` and `denumire`.
 
-#### **Security Measures**  
+#### **Security Measures**
 
-- **CORS policy:** Open to all (`Access-Control-Allow-Origin: *`).  
-- **Authentication & Authorization:** Not implemented in current version.  
-- **Rate Limits:** Not specified but should be considered for production.  
+* **CORS Policy:** Open to all (`Access-Control-Allow-Origin: *`).
+* **Authentication:** Basic Authentication required for Solr access.
+* **Authorization:** Limited to users with valid credentials.
 
-#### **Dependencies**  
+#### **Dependencies**
 
-- **SOLR Search Server** – Required to fetch company logo data.  
-- **PHP `file_get_contents` function** – Fetches SOLR API response.  
+* **SOLR Search Server** – Provides indexed company data.
+* **PHP Environment:** Requires `bootstrap.php` and environment variables.
+* **Environment Variables:**
 
-#### **Known Limitations & Edge Cases**  
+  * `LOCAL_SERVER`
+  * `SOLR_USER`
+  * `SOLR_PASS`
 
-- **SOLR Downtime**: If SOLR is unavailable, API returns a `503` error.  
-- **Empty Dataset**: If no companies with logos exist, `total` will be `0`, and `companies` will be an empty list.  
-- **Large Data Retrieval**: Fetching a large number of records (`rows=20000000`) may cause performance issues.  
-- **Non-empty Fields**: `name` and `logo` fields must always contain valid values.  
-- **To do**: Secure SOLR with `security.json`.  
-- **To do**: Protect SOLR by IP whitelist.  
+#### **Known Limitations & Edge Cases**
+
+* **Single Result Only:** Only the first document is returned.
+* **SOLR Downtime:** Returns `503` when the server is unreachable.
+* **Invalid Parameters:** Returns `400` when `logo` is missing.
+* **Credential Errors:** Returns `500` when Solr credentials are not found.
+
+#### **To Do**
+
+* Add pagination for multiple results.
+* Improve security using token-based authentication.
+* Implement logging for API errors and performance tracking.
+
+---
 
 
 ***
